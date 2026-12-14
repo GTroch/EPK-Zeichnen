@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>EPK-Werkstatt</title>
+<meta name="claude:search" content="Interaktive Lernseite „Vom Fließband zur Prozesskette“ für Wirtschaftsinformatik in der 10. Klasse: vom Autowerk zur ereignisgesteuerten Prozesskette. Schülerinnen und Schüler ordnen Stationen zu, lernen die EPK-Symbole, folgen einer Anleitung für app.diagrams.net, setzen die EPK der C.C. Belts GmbH aus einem Bausteinvorrat zusammen, erweitern sie zur eEPK, suchen Fehler und machen ein Quiz.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;800&family=IBM+Plex+Sans:wght@400;600&display=swap" rel="stylesheet">
 <style>
@@ -97,6 +98,12 @@ table{border-collapse:collapse;width:100%}td,th{border-bottom:1px solid var(--li
 .slot.ev.ok,.slot.ev.bad{outline:0;filter:drop-shadow(0 0 0 transparent)}
 .slot.ev.ok>span{background:light-dark(#d6f0dc,#1f3d27)}.slot.ev.bad>span{background:light-dark(#fbe0dc,#4a1e18)}
 .tog{display:flex;gap:8px;align-items:center;font-size:15px}.tog input{width:22px;height:22px}
+.pool{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px;margin:12px 0 4px}
+.pool>div{border:1px solid var(--line);border-radius:14px;padding:12px 14px;background:var(--bg)}
+.pool h3{margin:0 0 6px;font-size:16px;display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap}.pool h3 small{font:600 13px "IBM Plex Sans",sans-serif;color:var(--mut)}
+.pool ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:6px;min-height:30px}
+.pchip{font-size:13.5px;padding:5px 10px;border-radius:999px;border:1.5px solid}.pchip.pe{background:var(--ev);border-color:var(--evs)}.pchip.pf{background:var(--fu);border-color:var(--fus)}
+.slot select:disabled{opacity:1;color:var(--ink);cursor:default}
 /* eEPK */
 .fig2{border:1px solid var(--line);border-radius:12px;overflow:hidden;margin:10px 0;max-width:820px}
 .two{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px}.two .task{margin:0}
@@ -105,6 +112,7 @@ table{border-collapse:collapse;width:100%}td,th{border-bottom:1px solid var(--li
 .mini{display:flex;flex-direction:column;align-items:center;margin:12px auto;max-width:520px}.mini .node{width:min(100%,240px)}.mini .br{width:100%}
 .ee{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr) minmax(0,1.3fr);gap:10px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}
 .ee .infos{display:flex;flex-wrap:wrap;gap:6px}
+.ee .how{font-size:14px;color:var(--mut);margin:8px 0 0}.ee .eefb{grid-column:1/-1;margin:0;font-size:14px;font-weight:600}.ee.ok .eefb{color:var(--ok)}.ee.bad .eefb{color:var(--bad)}.ee{align-items:start}
 .ee label{display:flex;gap:5px;align-items:center;font-size:13px;border:1px solid var(--line);border-radius:8px;padding:5px 8px;background:var(--bg);cursor:pointer}
 .ee label input{width:18px;height:18px}
 .ee.ok{background:light-dark(#eef8f0,#132a1a)}.ee.bad{background:light-dark(#fdf1ef,#2c1613)}
@@ -207,7 +215,9 @@ footer{padding:24px max(5vw,16px);font-size:14px;color:var(--mut);border-top:1px
 <p>C.C. Belts verkauft Standard- und individuell gestaltete Gürtel. Beliebte Modelle liegen auf Lager, alle anderen werden nach der Bestellung gefertigt.</p>
 <p><b>1</b> Bestellung geht ein → Servicecenter prüft im Lagersystem die Verfügbarkeit. <b>2a</b> Auf Lager: Picker elektronisch beauftragen → Picker holt den Gürtel. <b>2b</b> Nicht auf Lager: Fertigungsauftrag an die Produktion → Fertigung (Teilprozess). <b>3</b> Packstation: verpacken, adressieren, nach Express- oder Standardversand sortieren. <b>4</b> Verladestation: Übergabe an den Logistikdienstleister. <b>5</b> Gleichzeitig: automatische Versandmitteilung an den Kunden und Auslieferung.</p>
 </div>
-<p>Wähle in jedem leeren Symbol den passenden Text. So probierst du die Reihenfolge aus, bevor du in app.diagrams.net zeichnest.</p>
+<p>Wähle in jedem leeren Symbol den passenden Text. Die Seite prüft sofort: Passt der Baustein, wird das Symbol grün, der Text ist gesetzt und <b>verschwindet aus dem Vorrat</b> und aus allen anderen Auswahllisten. Passt er nicht, bleibt das Symbol rot gestrichelt und der Baustein im Vorrat. So probierst du die Reihenfolge aus, bevor du in app.diagrams.net zeichnest.</p>
+<div class="pool" aria-live="polite"><div><h3>Ereignisse <small id="poolEn"></small></h3><ul id="poolE"></ul></div><div><h3>Funktionen und Subprozesse <small id="poolFn"></small></h3><ul id="poolF"></ul></div></div>
+<p class="msg ok" id="poolDone" hidden>Alle Textbausteine sind verbraucht.</p>
 <div class="row"><label class="tog"><input type="checkbox" id="hint" checked> ⭐ Formen anzeigen (aus = ⭐⭐⭐ Expertenmodus)</label></div>
 <div class="epk" id="epkBox"></div>
 <div class="row"><button id="epkCheck">EPK prüfen</button><button class="ghost" id="epkReset">Leeren</button><button class="ghost" id="epkShow">Lösung einsetzen</button><span class="msg" id="epkMsg" aria-live="polite"></span></div>
@@ -231,7 +241,14 @@ footer{padding:24px max(5vw,16px);font-size:14px;color:var(--mut);border-top:1px
 <div class="task"><h3>Aufgabe 8 – Eine eEPK lesen <span class="lvl">⭐</span></h3><p>Bestimme für jeden gestrichelten Pfeil im Beispiel, ob ein Lese- oder ein Schreibzugriff vorliegt.</p><div class="sort" id="lsBox"></div><p class="msg" id="lsMsg" aria-live="polite"></p>
 <p><b>Zusatz ⭐⭐:</b> Welche Organisationseinheit führt „Anfrage ablehnen“ aus? <button class="ghost" id="lsOe">Antwort zeigen</button></p><div class="lsg" id="lsOeL">Der <b>Absatz</b>: Er steht links vor der dritten Zeile und gilt, bis eine neue Organisationseinheit folgt.</div></div>
 <h3>Jetzt du: die eEPK für C.C. Belts (Aufgabe 9)</h3>
-<p>Ordne jeder Funktion die Organisationseinheit und die benötigten Informationsobjekte zu (Fallbeschreibung in Station 4).</p>
+<p>Ordne jeder Funktion die <b>Organisationseinheit</b> und die <b>Informationsobjekte</b> zu. Unter jeder Funktion steht in einem Satz, wie sie bei C.C. Belts abläuft. So gehst du vor:</p>
+<ol class="small"><li><b>Wer?</b> Wer im Satz „So läuft es ab“ handelt, ist die Organisationseinheit. Das Servicecenter heißt in der eEPK „Serviceabteilung: Bestellungen“.</li><li><b>Womit?</b> Kreuze genau die Informationsobjekte an, die im Satz vorkommen – nicht mehr und nicht weniger. Steht keins darin, kreuzt du nichts an.</li><li><b>Prüfen:</b> Unter jeder Zeile erscheint, was noch fehlt oder zu viel ist.</li></ol>
+<div class="task"><h3>M5 · Die Informationsobjekte bei C.C. Belts</h3><table class="stack"><thead><tr><th>Informationsobjekt</th><th>Was steht darin?</th></tr></thead><tbody>
+<tr><td><b>Onlinebestellung</b></td><td>Was der Kunde im Shop bestellt hat: Gürtelmodell und Gestaltungswünsche, Lieferadresse, gewählte Versandart.</td></tr>
+<tr><td><b>Lagerhaltungssystem</b></td><td>Welche Gürtel in welcher Menge auf welchem Lagerplatz liegen. Wird ein Gürtel entnommen, wird er hier ausgebucht.</td></tr>
+<tr><td><b>Bestellsystem</b></td><td>Internes System für die Abwicklung: Pickaufträge an die Picker und der Stand jeder Bestellung bis zur Ausbuchung beim Versand.</td></tr>
+<tr><td><b>Fertigungsauftrag (elektronisch)</b></td><td>Auftrag an die Produktion mit allen Angaben zum Gürtel, der gefertigt werden soll.</td></tr>
+<tr><td><b>Versandaufkleber</b></td><td>Adressetikett für das Paket.</td></tr></tbody></table></div>
 <div id="eeBox"></div>
 <div class="row"><button id="eeCheck">Zuordnung prüfen</button><span class="msg" id="eeMsg" aria-live="polite"></span></div>
 <div id="eeTasks"></div>
@@ -357,14 +374,62 @@ function check(show){if(show){solShown=true}if(show)SL.forEach(s=>$("#"+s.id).va
 $("#epkCheck").onclick=()=>check(false);$("#epkShow").onclick=()=>check(true);
 $("#epkReset").onclick=()=>{SL.forEach(s=>{$("#"+s.id).value="";document.querySelector(`[data-s="${s.id}"]`).classList.remove("ok","bad")});for(const k in epkSave)delete epkSave[k];store.set("epk",epkSave);solShown=false;$("#epkMsg").textContent=""};
 
+/* ---------- 4b Bausteinvorrat: richtig zugeordnete Bausteine verschwinden ---------- */
+const POOL_E=all.filter(n=>n.k==="ev").map(n=>n.t),POOL_F=all.filter(n=>n.k!=="ev").map(n=>n.t);
+const used=new Set(),info={};
+(function mapB(a){a.forEach(n=>{if(!n.br)return;const Ls=SL.slice(n.rangeL[0],n.rangeL[1]),Rs=SL.slice(n.rangeR[0],n.rangeR[1]);
+ n.canSwap=Ls.length===Rs.length&&Ls.every((s,i)=>(s.n.k==="ev")===(Rs[i].n.k==="ev"));n.sw=undefined;
+ Ls.forEach((s,i)=>info[s.id]={b:n,mir:Rs[i]});Rs.forEach((s,i)=>info[s.id]={b:n,mir:Ls[i]})})})(EPK);
+const slotEl=s=>document.querySelector(`[data-s="${s.id}"]`);
+function accepts(s,v){const f=info[s.id];
+ if(v===s.n.t&&!(f&&f.b.canSwap&&f.b.sw===true))return{ok:true,sw:false};
+ if(f&&f.b.canSwap&&f.mir&&v===f.mir.n.t&&f.b.sw!==false)return{ok:true,sw:true};
+ return{ok:false}}
+function renderPool(){const chip=(t,k)=>`<li class="pchip ${k}">${esc(t)}</li>`;
+ const e=POOL_E.filter(t=>!used.has(t)),f=POOL_F.filter(t=>!used.has(t));
+ $("#poolE").innerHTML=e.map(t=>chip(t,"pe")).join("");$("#poolF").innerHTML=f.map(t=>chip(t,"pf")).join("");
+ $("#poolEn").textContent=e.length+" von "+POOL_E.length+" übrig";$("#poolFn").textContent=f.length+" von "+POOL_F.length+" übrig";
+ $("#poolDone").hidden=!!(e.length+f.length)}
+function refreshOptions(){SL.forEach(s=>{if(s.n.k==="ko"||s.locked)return;const sel=$("#"+s.id),v=sel.value,src=s.n.k==="ev"?EVS:FUS;
+ sel.innerHTML=`<option value="">${s.n.k==="ev"?"Ereignis …":"Funktion …"}</option>`+src.filter(t=>!used.has(t)||t===v).map(t=>`<option${t===v?" selected":""}>${esc(t)}</option>`).join("")});renderPool()}
+function lock(s,v){s.locked=true;const sel=$("#"+s.id);sel.value=v;sel.disabled=true;const el=slotEl(s);el.classList.remove("bad");el.classList.add("ok");if(s.n.k!=="ko")used.add(v)}
+function evalSlot(s,quiet){const sel=$("#"+s.id),v=sel.value,el=slotEl(s);el.classList.remove("ok","bad");if(!v||s.locked)return;
+ if(s.n.k==="ko"){if(v===s.n.t)lock(s,v);else el.classList.add("bad");return}
+ const r=accepts(s,v);if(r.ok){const f=info[s.id];if(f&&f.b.canSwap)f.b.sw=r.sw;lock(s,v);if(!quiet)refreshOptions()}else el.classList.add("bad")}
+function progress(){const n=SL.filter(s=>s.locked).length,m=$("#epkMsg");
+ if(n===SL.length){m.className="msg ok";m.textContent=solShown?"Musterlösung eingesetzt – jetzt in app.diagrams.net nachbauen.":"Perfekt! Alle Bausteine sitzen. Jetzt in app.diagrams.net zeichnen.";if(!solShown)mark("epk")}
+ else{m.className="msg";m.textContent=n+" von "+SL.length+" Symbolen richtig gesetzt."}}
+SL.forEach(s=>evalSlot(s,true));refreshOptions();progress();
+$("#epkBox").addEventListener("change",e=>{const s=SL.find(x=>x.id===e.target.id);if(!s)return;evalSlot(s,false);
+ if(!slotEl(s).classList.contains("ok")&&e.target.value){const m=$("#epkMsg");m.className="msg bad";m.textContent="„"+e.target.value+"“ passt hier noch nicht – der Baustein bleibt im Vorrat."}else progress()});
+$("#epkCheck").onclick=()=>{SL.forEach(s=>{if(!s.locked)slotEl(s).classList.add("bad")});const n=SL.filter(s=>s.locked).length,m=$("#epkMsg");
+ m.className="msg "+(n===SL.length?"ok":"bad");m.textContent=n===SL.length?"Perfekt! Jetzt in app.diagrams.net zeichnen.":n+" von "+SL.length+" Symbolen richtig – rot gestrichelt sind noch leer oder falsch."};
+$("#epkShow").onclick=()=>{solShown=true;SL.forEach(s=>{if(s.locked)return;const sel=$("#"+s.id);if(s.n.k!=="ko"&&![...sel.options].some(o=>o.text===s.n.t))sel.insertAdjacentHTML("beforeend",`<option>${esc(s.n.t)}</option>`);
+ const f=info[s.id];let v=s.n.t;if(f&&f.b.canSwap&&f.b.sw===true)v=f.mir.n.t;if(s.n.k!=="ko"&&![...sel.options].some(o=>o.text===v))sel.insertAdjacentHTML("beforeend",`<option>${esc(v)}</option>`);lock(s,v)});
+ SL.forEach(s=>epkSave[s.id]=$("#"+s.id).value);store.set("epk",epkSave);renderPool();progress()};
+$("#epkReset").onclick=()=>{used.clear();(function w(a){a.forEach(n=>{if(n.br)n.sw=undefined})})(EPK);
+ SL.forEach(s=>{s.locked=false;const sel=$("#"+s.id);sel.disabled=false;sel.value="";slotEl(s).classList.remove("ok","bad")});
+ for(const k in epkSave)delete epkSave[k];store.set("epk",epkSave);solShown=false;refreshOptions();$("#epkMsg").textContent=""};
+
 /* ---------- 5 eEPK ---------- */
 const ORG=["Serviceabteilung: Bestellungen","Lager: Picker","Produktion","Absatz: Packstation","Absatz: Verladestation","Logistikdienstleister"];
 const INF=["Onlinebestellung","Lagerhaltungssystem","Bestellsystem","Fertigungsauftrag (elektronisch)","Versandaufkleber"];
-const EE=[["Verfügbarkeit im Lager prüfen",0,[0,1]],["Picker beauftragen",0,[0,2]],["Ware aus dem Lager holen",1,[1,2]],["Fertigungsauftrag geben",0,[0,3]],["Fertigung der Ware",2,[3],1],["Paket adressieren",3,[0,4]],["Versandart prüfen",3,[0]],["Übergabe an Logistikdienstleister",4,[2]],["Auslieferung der Ware",5,[],1]];
-$("#eeBox").innerHTML=EE.map((f,i)=>`<div class="ee" id="ee${i}"><div class="${f[3]?"sp":"fu"}">${esc(f[0])}</div><select id="eo${i}" aria-label="Organisationseinheit für ${esc(f[0])}"><option value="">Wer? …</option>${ORG.map((o,j)=>`<option value="${j}">${esc(o)}</option>`).join("")}</select><div class="infos">${INF.map((n,j)=>`<label><input type="checkbox" data-f="${i}" value="${j}">${esc(n)}</label>`).join("")}</div></div>`).join("");
-$("#eeCheck").onclick=()=>{let r=0;EE.forEach((f,i)=>{const o=$("#eo"+i).value===String(f[1]);const got=[...document.querySelectorAll(`input[data-f="${i}"]:checked`)].map(x=>+x.value).sort().join();
- const want=f[2].slice().sort().join();const okI=got===want||(f[3]&&f[0].startsWith("Fertigung")&&(got===""||got==="3"));const ok=o&&okI;r+=ok;$("#ee"+i).className="ee "+(ok?"ok":"bad")});
- const m=$("#eeMsg");m.className="msg "+(r===EE.length?"ok":"bad");m.textContent=r===EE.length?"Alle Zuordnungen stimmen – das ist deine eEPK!":r+" von "+EE.length+" Funktionen vollständig richtig. Tipp: Lies den Fall noch einmal – wo steht „elektronisch“ oder „System“?";if(r===EE.length)mark("eepk")};
+const EE=[["Verfügbarkeit im Lager prüfen",0,[0,1],0,"Das Servicecenter öffnet die Onlinebestellung des Kunden und sieht im Lagerhaltungssystem nach, ob der Gürtel vorrätig ist."],
+["Picker beauftragen",0,[0,2],0,"Das Servicecenter übernimmt die Daten aus der Onlinebestellung und legt im Bestellsystem einen Pickauftrag an."],
+["Ware aus dem Lager holen",1,[1,2],0,"Der Picker sieht seinen Auftrag im Bestellsystem, holt den Gürtel aus dem Regal und bucht ihn im Lagerhaltungssystem aus."],
+["Fertigungsauftrag geben",0,[0,3],0,"Das Servicecenter übernimmt die Gürtelwünsche aus der Onlinebestellung und schickt der Produktion einen elektronischen Fertigungsauftrag."],
+["Fertigung der Ware",2,[3],1,"Die Produktion fertigt den Gürtel genau nach den Angaben im elektronischen Fertigungsauftrag."],
+["Paket adressieren",3,[0,4],0,"An der Packstation wird die Lieferadresse aus der Onlinebestellung auf einen Versandaufkleber gedruckt und auf das Paket geklebt."],
+["Versandart prüfen",3,[0],0,"Die Packstation liest in der Onlinebestellung nach, ob der Kunde Express- oder Standardversand gewählt hat."],
+["Übergabe an Logistikdienstleister",4,[2],0,"An der Verladestation werden die Pakete gescannt und im Bestellsystem ausgebucht."],
+["Auslieferung der Ware",5,[],1,"Der Logistikdienstleister bringt das Paket zum Kunden. Er arbeitet mit seinen eigenen Systemen – von C.C. Belts wird hier kein Informationsobjekt gebraucht, also nichts ankreuzen."]];
+$("#eeBox").innerHTML=EE.map((f,i)=>`<div class="ee" id="ee${i}"><div><div class="${f[3]?"sp":"fu"}">${esc(f[0])}</div><p class="how"><b>So läuft es ab:</b> ${esc(f[4])}</p></div><select id="eo${i}" aria-label="Organisationseinheit für ${esc(f[0])}"><option value="">Wer? …</option>${ORG.map((o,j)=>`<option value="${j}">${esc(o)}</option>`).join("")}</select><div class="infos">${INF.map((n,j)=>`<label><input type="checkbox" data-f="${i}" value="${j}">${esc(n)}</label>`).join("")}</div><p class="eefb" id="eefb${i}" aria-live="polite"></p></div>`).join("");
+$("#eeCheck").onclick=()=>{let r=0;EE.forEach((f,i)=>{const o=$("#eo"+i).value===String(f[1]);const got=[...document.querySelectorAll(`input[data-f="${i}"]:checked`)].map(x=>+x.value);
+ const miss=f[2].filter(x=>!got.includes(x)),extra=got.filter(x=>!f[2].includes(x));const ok=o&&!miss.length&&!extra.length;r+=ok;$("#ee"+i).className="ee "+(ok?"ok":"bad");
+ const t=[];if(!o)t.push($("#eo"+i).value===""?"Organisationseinheit fehlt.":"Organisationseinheit stimmt nicht – wer handelt im Satz „So läuft es ab“?");
+ if(miss.length)t.push("Es fehlt: "+miss.map(x=>INF[x]).join(", ")+".");if(extra.length)t.push("Nicht gebraucht: "+extra.map(x=>INF[x]).join(", ")+".");
+ $("#eefb"+i).textContent=ok?"Richtig.":t.join(" ")});
+ const m=$("#eeMsg");m.className="msg "+(r===EE.length?"ok":"bad");m.textContent=r===EE.length?"Alle Zuordnungen stimmen – das ist deine eEPK!":r+" von "+EE.length+" Funktionen vollständig richtig. Die Hinweise unter jeder Zeile zeigen, was noch fehlt.";if(r===EE.length)mark("eepk")};
 tasks("#eeTasks",[
 {t:"Aufgabe 7 – Was fehlt der EPK?",l:"⭐⭐",q:"Zwei Praktikanten sollen nur mit der EPK arbeiten. Welche Informationen fehlen ihnen – und welche Defizite hat eine EPK allgemein?",a:"Den Praktikanten fehlt: Wer ist für welche Funktion zuständig? Wie genau wird sie erledigt (z. B. Verfügbarkeit prüfen, Picker beauftragen)? Mit welchen Programmen?<br><b>Allgemein:</b> Eine EPK zeigt keine Organisationseinheiten, keine benötigten oder erzeugten Daten, Dokumente und IT-Systeme und keine Zeitangaben."},
 {t:"Aufgabe 10 – Vorteile von Informationssystemen",l:"⭐⭐",q:"Zeige am Beispiel von C.C. Belts Vorteile eines unternehmensweiten Informationssystems auf.",a:"Alle greifen an zentraler Stelle auf aktuelle Daten zu: Das Servicecenter sieht den Bestand sofort, Picker und Produktion werden elektronisch beauftragt, die Packstation nutzt die gespeicherte Adresse, die Versandmitteilung geht automatisch raus. Daten werden nur einmal erfasst, es gibt keine Abschreibfehler, und Informationen überwinden Abteilungsgrenzen ohne Wartezeit."},
